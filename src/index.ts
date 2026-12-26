@@ -1,9 +1,9 @@
 import { exit } from "node:process";
-import { registerCommand, runCommand, type CommandRegistry } from "./commands/commands";
+import { middlewareLoggedIn, registerCommand, runCommand, type CommandRegistry } from "./commands/commands";
 import { handlerGetUsers, handlerLogin, handlerRegister } from "./commands/users";
 import { handlerReset } from "./commands/reset";
 import { handlerAddFeed, handlerAgg, handlerFeeds } from "./commands/feed";
-import { handlerFollow, handlerFollowing } from "./commands/follow";
+import { handlerBrowse, handlerFollow, handlerFollowing, handlerUnfollow } from "./commands/follow";
 
 async function main() {
   
@@ -13,10 +13,12 @@ async function main() {
   registerCommand(commandRegistry,"reset",handlerReset);
   registerCommand(commandRegistry,"users",handlerGetUsers);
   registerCommand(commandRegistry,"agg",handlerAgg);
-  registerCommand(commandRegistry,"addfeed",handlerAddFeed);
+  registerCommand(commandRegistry,"addfeed",middlewareLoggedIn(handlerAddFeed));
   registerCommand(commandRegistry,"feeds",handlerFeeds);
-  registerCommand(commandRegistry,"follow",handlerFollow);
-  registerCommand(commandRegistry,"following",handlerFollowing);
+  registerCommand(commandRegistry,"follow",middlewareLoggedIn(handlerFollow));
+  registerCommand(commandRegistry,"following",middlewareLoggedIn(handlerFollowing));
+  registerCommand(commandRegistry,"unfollow",middlewareLoggedIn(handlerUnfollow));
+  registerCommand(commandRegistry,"browse",middlewareLoggedIn(handlerBrowse));
 
   const args = process.argv.slice(2);
   if(args.length == 0){

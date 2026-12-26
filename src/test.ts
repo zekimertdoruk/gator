@@ -1,6 +1,5 @@
-import { getViewSelectedFields } from "drizzle-orm";
 import { readConfig } from "./config";
-import { createUser, getUser } from "./lib/db/queries/users";
+import { getUser } from "./lib/db/queries/users";
 import { getFeed } from "./lib/db/queries/feeds";
 import { PrintFeed } from "./feed";
 import { exit } from "node:process";

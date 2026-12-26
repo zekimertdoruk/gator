@@ -10,12 +10,12 @@ export async function createFeed(name: string, url : string, user_id : string) {
 }
 
 export async function getFeed(name: string,user_id : string){
-  const [result] = await db.select().from(feeds).where(and(eq(feeds.name,name),eq(feeds.user_id,user_id)));
+  const [result] = await db.select().from(feeds).where(and(eq(feeds.name,name),eq(feeds.user_id,user_id))).limit(1);;
   return result;
 }
 
 export async function getFeedFromURL(url : string){
-  const [result] = await db.select().from(feeds).where(eq(feeds.url,url));
+  const [result] = await db.select().from(feeds).where(eq(feeds.url,url)).limit(1);;
   return result;
 }
 

@@ -1,6 +1,8 @@
 import { XMLParser } from "fast-xml-parser";
 import { User } from "./lib/db/queries/users";
 import { Feed } from "./lib/db/queries/feeds";
+import { getNextFeedToFetch, markFeedFetched } from "./lib/db/queries/feed_follows";
+import { createPost } from "./lib/db/queries/posts";
 
 type RSSFeed = {
   channel: {
@@ -84,4 +86,21 @@ function validateRSSItem(obj: any):RSSItem | undefined{
 export async function PrintFeed(user: User, feed: Feed){
     console.log("User: " + JSON.stringify(user));
     console.log("Feed: " + JSON.stringify(feed));
+}
+
+function isValidDate(date : Date) {
+  return !Number.isNaN(date.getTime());
+}
+
+export async function scrapeFeeds(){
+    const feed = await getNextFeedToFetch();
+    console.log(feed.name);
+    const rssfeed = await fetchFeed(feed.url);
+    console.log(rssfeed.channel.title);
+    markFeedFetched(feed.id);
+    for(let item of rssfeed.channel.item){
+        let publishedAt:Date | undefined = new Date(item.pubDate);
+        if (!isValidDate(publishedAt)){publishedAt = undefined;}
+        createPost(item.title,item.link,feed.id,item.description,publishedAt);
+    }
 }
