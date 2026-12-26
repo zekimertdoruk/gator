@@ -6,6 +6,6 @@ export default defineConfig({
   out: "src/lib/db",
   dialect: "postgresql",
   dbCredentials: {
-    url: readConfig().connection,
+    url: readConfig().dbUrl,
   },
 });

@@ -1,5 +1,5 @@
 
-type CommandHandler = (cmdName: string, ...args: string[]) => void;
+type CommandHandler = (cmdName: string, ...args: string[]) => Promise<void>;
 
 export type CommandRegistry = Record<string,CommandHandler>
 
@@ -7,9 +7,9 @@ export function registerCommand(registry: CommandRegistry, cmdName: string, hand
     registry[cmdName] = handler;
 }
 
-export function runCommand(registry: CommandRegistry, cmdName: string, ...args: string[]){
+export async function runCommand(registry: CommandRegistry, cmdName: string, ...args: string[]){
     if(!registry[cmdName]){
         throw Error("No command called " + cmdName);
     }
-    registry[cmdName](cmdName, ...args);
+    await registry[cmdName](cmdName, ...args);
 }

@@ -1,11 +1,22 @@
 import { exit } from "node:process";
-import { registerCommand, runCommand, type CommandRegistry } from "./command";
-import { handlerLogin } from "./command_login";
+import { registerCommand, runCommand, type CommandRegistry } from "./commands/commands";
+import { handlerGetUsers, handlerLogin, handlerRegister } from "./commands/users";
+import { handlerReset } from "./commands/reset";
+import { handlerAddFeed, handlerAgg, handlerFeeds } from "./commands/feed";
+import { handlerFollow, handlerFollowing } from "./commands/follow";
 
-function main() {
+async function main() {
   
   const commandRegistry:CommandRegistry = {};
   registerCommand(commandRegistry,"login",handlerLogin);
+  registerCommand(commandRegistry,"register",handlerRegister);
+  registerCommand(commandRegistry,"reset",handlerReset);
+  registerCommand(commandRegistry,"users",handlerGetUsers);
+  registerCommand(commandRegistry,"agg",handlerAgg);
+  registerCommand(commandRegistry,"addfeed",handlerAddFeed);
+  registerCommand(commandRegistry,"feeds",handlerFeeds);
+  registerCommand(commandRegistry,"follow",handlerFollow);
+  registerCommand(commandRegistry,"following",handlerFollowing);
 
   const args = process.argv.slice(2);
   if(args.length == 0){
@@ -17,7 +28,7 @@ function main() {
   const cmdArgs = args.slice(1);
   
   try{
-    runCommand(commandRegistry,cmdName,...cmdArgs);
+    await runCommand(commandRegistry,cmdName,...cmdArgs);
   }
   catch (error){
     if (error instanceof Error) {
@@ -25,8 +36,9 @@ function main() {
     } else {
       console.error("An unexpected error occurred:", error);
     }
-    exit(1);
+    process.exit(1);
   }
+  process.exit(0);
 }
 
 main();

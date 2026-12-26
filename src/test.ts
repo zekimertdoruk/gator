@@ -1,14 +1,15 @@
+import { getViewSelectedFields } from "drizzle-orm";
+import { readConfig } from "./config";
 import { createUser, getUser } from "./lib/db/queries/users";
+import { getFeed } from "./lib/db/queries/feeds";
+import { PrintFeed } from "./feed";
+import { exit } from "node:process";
 
 async function test(){
-    let user = await createUser("haha");
-    console.log(user);
-    user = await getUser("haha");
-    let user2 = await getUser("haha2");
-    console.log("test");
-    console.log(user);
-    console.log(user2);
-    return;
+    const user = await getUser(readConfig().currentUserName);
+    const feed = await getFeed("adfgh",user.id);
+    return PrintFeed(user,feed);
 }
 
 await test();
+exit(0);
