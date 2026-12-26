@@ -1,7 +1,7 @@
 # Gator
 
-Run using npm in the root folder using
-``` npm run start cmdName cmdArgs```
+Run using npm in the root folder using.
+```npm run start cmdName cmdArgs```
 
 ## Commands
 - ```login <name>```
